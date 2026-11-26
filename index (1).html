@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hasil & Asli — Wedding Invitation</title>
+<meta name="theme-color" content="#6b2a2a">
+<meta name="description" content="You are invited to the Nikah and wedding of Hasil & Asli.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hasil & Asli — Wedding Invitation">
+<meta property="og:description" content="Nikah: Fri, 1 Jan 2027 after Asar · Wedding: Sat, 2 Jan 2027 · Kallod">
+<!-- To get a nice WhatsApp preview image, upload og-thumb.jpg next to index.html and uncomment: -->
+<!-- <meta property="og:image" content="og-thumb.jpg"> -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Amiri:wght@400;700&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+  /* ===== THEME COLOURS: edit these to restyle the whole page ===== */
+  :root{
+    --maroon:#6b2a2a;     /* main colour */
+    --maroon2:#4a1a1a;    /* darker maroon */
+    --cream:#f8efe0;      /* paper colour */
+    --cream2:#efe1c8;     /* darker paper */
+    --gold:#c9a45c;       /* gold accent */
+    --gold2:#9c7a36;      /* dark gold (text on cream) */
+    --ink:#3a2420;
+    --line:rgba(201,164,92,.55);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{background:var(--maroon2);color:var(--ink);font-family:'Cormorant Garamond',serif;font-size:19px;overflow-x:hidden}
+  body.locked{overflow:hidden}
+
+  /* ---------- COVER (tap the seal) ---------- */
+  #cover{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;text-align:center;
+    background:radial-gradient(ellipse at 50% 35%,#8a3a3a 0%,var(--maroon) 45%,var(--maroon2) 100%);color:var(--cream);transition:transform 1.3s cubic-bezier(.7,0,.2,1),opacity 1.3s;overflow:hidden}
+  #cover.open{transform:translateY(-100%);opacity:.6;pointer-events:none}
+  #cover .corner{position:absolute;width:150px;opacity:.55}
+  #cover .corner.tl{top:12px;left:12px}
+  #cover .corner.br{bottom:12px;right:12px;transform:rotate(180deg)}
+  .cv-small{letter-spacing:.4em;text-transform:uppercase;font-size:.78rem;color:var(--gold)}
+  .cv-ar{font-family:'Amiri',serif;font-size:1.9rem;color:var(--gold)}
+  .seal{position:relative;width:170px;height:170px;border-radius:50%;border:0;cursor:pointer;color:#fbe9c0;font-family:'Pinyon Script',cursive;font-size:2.8rem;
+    background:radial-gradient(circle at 35% 30%,#c9534f,#8e2323 55%,#5e1414);box-shadow:0 14px 40px rgba(0,0,0,.45),inset 0 0 0 6px rgba(255,255,255,.07),inset 0 0 0 7px rgba(251,233,192,.45);animation:beat 2.4s ease-in-out infinite}
+  .seal::after{content:'';position:absolute;inset:-12px;border-radius:50%;border:1px dashed rgba(201,164,92,.6);animation:spin 36s linear infinite}
+  @keyframes beat{50%{transform:scale(1.05)}}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .cv-hint{font-style:italic;color:#e8d5b0;font-size:1.05rem;letter-spacing:.05em}
+
+  /* ---------- PAGE: full-screen snapping slides ---------- */
+  main{height:100svh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
+  main::-webkit-scrollbar{display:none}
+  .slide{position:relative;min-height:100svh;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:70px 28px;overflow:hidden}
+  .slide.cream{background:radial-gradient(ellipse at top,#fffaf0,var(--cream) 60%,var(--cream2));color:var(--ink)}
+  .slide.dark{background:radial-gradient(ellipse at 50% 30%,#7d3333,var(--maroon) 50%,var(--maroon2));color:var(--cream)}
+  /* inner gold frame */
+  .slide::before{content:'';position:absolute;inset:14px;border:1px solid var(--line);border-radius:6px;pointer-events:none}
+  .slide::after{content:'';position:absolute;inset:20px;border:1px solid rgba(201,164,92,.25);border-radius:3px;pointer-events:none}
+  .orn{position:absolute;width:120px;opacity:.5;pointer-events:none}
+  .orn.tl{top:22px;left:22px}.orn.br{bottom:22px;right:22px;transform:rotate(180deg)}
+
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity 1s ease,transform 1s ease}
+  .slide.in .reveal{opacity:1;transform:none}
+  .slide.in .reveal:nth-child(2){transition-delay:.2s}.slide.in .reveal:nth-child(3){transition-delay:.4s}
+  .slide.in .reveal:nth-child(4){transition-delay:.6s}.slide.in .reveal:nth-child(5){transition-delay:.8s}
+  .slide.in .reveal:nth-child(6){transition-delay:1s}
+
+  .ar{font-family:'Amiri',serif;line-height:2}
+  .ar.big{font-size:2.3rem;color:var(--gold)}
+  .cream .ar{color:var(--maroon)}
+  .eyebrow{letter-spacing:.38em;text-transform:uppercase;font-size:.76rem;font-weight:600;color:var(--gold)}
+  .cream .eyebrow{color:var(--gold2)}
+  .script{font-family:'Pinyon Script',cursive;font-size:3.2rem;line-height:1.1;color:var(--gold)}
+  .cream .script{color:var(--maroon)}
+  h1,h2{font-weight:500;font-style:italic;line-height:1.15}
+  h1{font-size:3.4rem}
+  h2{font-size:2.5rem}
+  .names{font-size:3.4rem;font-style:italic;font-weight:500;line-height:1.1}
+  .names em{display:block;font-family:'Pinyon Script',cursive;font-size:2.6rem;color:var(--gold);margin:4px 0}
+  .cream .names em{color:var(--gold2)}
+  p.txt{font-size:1.25rem;line-height:1.8;font-style:italic;max-width:320px}
+  .gap{height:22px}
+  .divider{width:150px;height:14px;margin:20px auto;background:
+    radial-gradient(circle,var(--gold) 0 3px,transparent 4px) center/14px 14px no-repeat,
+    linear-gradient(90deg,transparent,var(--gold)) left center/60px 1px no-repeat,
+    linear-gradient(270deg,transparent,var(--gold)) right center/60px 1px no-repeat}
+  .hint{margin-top:36px;font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);animation:bob 2s ease-in-out infinite}
+  .cream .hint{color:var(--gold2)}
+  @keyframes bob{50%{transform:translateY(8px)}}
+
+  /* families */
+  .fam{margin:8px 0}
+  .fam .role{letter-spacing:.3em;text-transform:uppercase;font-size:.72rem;color:var(--gold2);font-weight:600}
+  .fam .nm{font-size:2.3rem;font-style:italic;color:var(--maroon);font-weight:500;margin:4px 0}
+  .fam .par{font-size:1.12rem;line-height:1.7;color:#6a5148}
+  .fam .par b{color:var(--ink);font-weight:600}
+  .amp{font-family:'Pinyon Script',cursive;font-size:2.6rem;color:var(--gold2);margin:12px 0}
+
+  /* date + events */
+  .date-box{display:flex;align-items:center;justify-content:center;gap:18px;margin:14px 0}
+  .date-box .side{letter-spacing:.2em;text-transform:uppercase;font-size:.8rem;line-height:1.8;font-weight:600;color:var(--gold)}
+  .date-box .num{font-size:5.6rem;font-weight:500;line-height:1;padding:0 18px;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+  .event-title{font-size:2.6rem;font-style:italic;margin:6px 0 2px}
+  .when{font-size:1.4rem;color:var(--gold);margin:4px 0}
+  .venue{letter-spacing:.18em;text-transform:uppercase;font-weight:600;font-size:1.05rem;line-height:1.8;margin-top:12px;color:var(--gold)}
+  .addr{opacity:.85;line-height:1.7;margin:6px 0 20px;font-size:1.1rem}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 30px;border-radius:50px;border:1.5px solid var(--gold);background:none;color:var(--gold);font:inherit;font-weight:600;letter-spacing:.22em;text-transform:uppercase;font-size:.78rem;cursor:pointer;text-decoration:none;margin:5px}
+  .btn[hidden]{display:none}
+  .btn.fill{background:linear-gradient(135deg,#e2c27c,#b58d42);color:#3a1d12;border:0}
+  .cream .btn{color:var(--maroon);border-color:var(--maroon)}
+  .cream .btn.fill{background:var(--maroon);color:var(--cream)}
+  .count{display:grid;grid-template-columns:repeat(4,64px);gap:0;margin:20px 0}
+  .count div+div{border-left:1px solid var(--line)}
+  .count b{display:block;font-size:2.2rem;font-weight:500}
+  .count span{font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+
+  /* gallery */
+  .photo{width:min(78vw,300px);aspect-ratio:3/4;border-radius:150px 150px 14px 14px;border:2px solid var(--gold);padding:8px;margin:20px 0;background:var(--maroon2)}
+  .photo .in{width:100%;height:100%;border-radius:142px 142px 8px 8px;overflow:hidden;background:linear-gradient(160deg,#8a3a3a,#4a1a1a);display:grid;place-items:center;color:var(--gold);font-family:'Pinyon Script',cursive;font-size:3rem}
+  .photo img{width:100%;height:100%;object-fit:cover;display:block}
+  .dots{display:flex;gap:8px;justify-content:center}
+  .dots i{width:8px;height:8px;border-radius:50%;background:rgba(201,164,92,.35)}
+  .dots i.on{background:var(--gold)}
+
+  #music{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:60;width:50px;height:50px;border-radius:50%;border:1px solid var(--gold);background:rgba(74,26,26,.9);color:var(--gold);font-size:1.1rem;cursor:pointer;display:none}
+  #music.on{display:block}
+  @media (max-width:380px){h1,.names{font-size:2.8rem}.date-box .num{font-size:4.6rem}.count{grid-template-columns:repeat(4,58px)}}
+</style>
+</head>
+<body class="locked">
+
+<!-- reusable corner ornament -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="corner" fill="none" stroke="#c9a45c" stroke-width="1.2">
+      <path d="M2 2 H70 M2 2 V70"/>
+      <path d="M2 14 Q40 14 58 2 M14 2 Q14 40 2 58" />
+      <circle cx="16" cy="16" r="5"/>
+      <path d="M30 30 q18 -2 26 -22 M30 30 q-2 18 -22 26"/>
+      <circle cx="30" cy="30" r="2" fill="#c9a45c"/>
+    </g>
+  </defs>
+</svg>
+
+<!-- COVER -->
+<div id="cover">
+  <svg class="corner tl" viewBox="0 0 80 80"><use href="#corner"/></svg>
+  <svg class="corner br" viewBox="0 0 80 80"><use href="#corner"/></svg>
+  <div class="cv-ar">بسم الله الرحمن الرحيم</div>
+  <div class="cv-small">You are invited</div>
+  <button class="seal" id="seal" aria-label="Tap to open">H&nbsp;&amp;&nbsp;A</button>
+  <div class="cv-hint">Tap the seal to open</div>
+</div>
+
+<button id="music" aria-label="Toggle music">🔊</button>
+
+<main id="main">
+
+  <!-- 1. BLESSING -->
+  <section class="slide dark">
+    <svg class="orn tl" viewBox="0 0 80 80"><use href="#corner"/></svg>
+    <svg class="orn br" viewBox="0 0 80 80"><use href="#corner"/></svg>
+    <div class="reveal ar big">بَارَكَ اللَّهُ لَكُمَا</div>
+    <div class="reveal divider"></div>
+    <div class="reveal names">Hasil<em>&amp;</em>Asli</div>
+    <div class="reveal hint">Swipe up ↑</div>
+  </section>
+
+  <!-- 2. BISMILLAH -->
+  <section class="slide cream">
+    <div class="reveal ar big" style="color:var(--maroon)">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+    <div class="reveal divider"></div>
+    <p class="reveal txt">In the name of Allah, the Most Gracious, the Most Merciful.</p>
+    <div class="reveal gap"></div>
+    <p class="reveal txt" style="font-size:1.1rem">“And among His signs is that He created for you mates from among yourselves that you may find tranquility in them; and He placed between you affection and mercy.”<br><span class="eyebrow" style="display:block;margin-top:10px">Surah Ar-Rum 30:21</span></p>
+  </section>
+
+  <!-- 3. SAVE THE DATE -->
+  <section class="slide dark">
+    <svg class="orn tl" viewBox="0 0 80 80"><use href="#corner"/></svg>
+    <svg class="orn br" viewBox="0 0 80 80"><use href="#corner"/></svg>
+    <div class="reveal script">Save the Date</div>
+    <div class="reveal divider"></div>
+    <h1 class="reveal">Hasil<br><span style="font-family:'Pinyon Script',cursive;color:var(--gold);font-size:2.6rem">&amp;</span><br>Asli</h1>
+    <p class="reveal txt" style="margin-top:18px">invite you to their Holy Matrimony</p>
+    <div class="reveal hint">Scroll ↓</div>
+  </section>
+
+  <!-- 4. FAMILIES -->
+  <section class="slide cream">
+    <div class="reveal eyebrow">With the blessings of Allah</div>
+    <div class="reveal gap"></div>
+    <div class="reveal fam">
+      <div class="role">The Groom</div>
+      <div class="nm">Hasil</div>
+      <div class="par">Son of <b>Kunhassan</b> &amp; <b>Subaida</b><br>Kurudiyath, Last Kallod</div>
+    </div>
+    <div class="reveal amp">&amp;</div>
+    <div class="reveal fam">
+      <div class="role">The Bride</div>
+      <div class="nm">Asli</div>
+      <div class="par">Daughter of <b>Ashraf P.T.</b> &amp; <b>Nafeesa</b><br>Asli Manzil, Kallod</div>
+    </div>
+  </section>
+
+  <!-- 5. REQUEST + DATE TO REMEMBER -->
+  <section class="slide dark">
+    <svg class="orn tl" viewBox="0 0 80 80"><use href="#corner"/></svg>
+    <svg class="orn br" viewBox="0 0 80 80"><use href="#corner"/></svg>
+    <p class="reveal txt">request the honour of your presence on the joyous occasion of their</p>
+    <div class="reveal script" style="margin:8px 0">Nikah &amp; Wedding</div>
+    <div class="reveal divider"></div>
+    <div class="reveal eyebrow">A date to remember</div>
+    <div class="reveal date-box">
+      <div class="side">Friday</div>
+      <div class="num">01</div>
+      <div class="side">Jan<br>2027</div>
+    </div>
+  </section>
+
+  <!-- 6. NIKAH -->
+  <section class="slide cream">
+    <div class="reveal eyebrow">Solemnization</div>
+    <h2 class="reveal event-title" style="color:var(--maroon)">Nikah Ceremony</h2>
+    <div class="reveal divider"></div>
+    <div class="reveal when" style="color:var(--gold2)">Friday, 1 January 2027<br>After Asar</div>
+    <div class="reveal venue" id="nikahVenue" style="color:var(--maroon)"></div>
+    <div class="reveal addr" id="nikahAddr"></div>
+    <div class="reveal count" id="count" style="color:var(--maroon)">
+      <div><b id="d">--</b><span style="color:var(--gold2)">Days</span></div>
+      <div><b id="h">--</b><span style="color:var(--gold2)">Hrs</span></div>
+      <div><b id="m">--</b><span style="color:var(--gold2)">Min</span></div>
+      <div><b id="s">--</b><span style="color:var(--gold2)">Sec</span></div>
+    </div>
+    <div class="reveal"><a class="btn fill" id="nikahMap" target="_blank" rel="noopener" hidden>📍 Get Directions</a></div>
+  </section>
+
+  <!-- 7. WEDDING -->
+  <section class="slide dark">
+    <svg class="orn tl" viewBox="0 0 80 80"><use href="#corner"/></svg>
+    <svg class="orn br" viewBox="0 0 80 80"><use href="#corner"/></svg>
+    <div class="reveal eyebrow">The wedding day</div>
+    <h2 class="reveal event-title">Wedding Celebration</h2>
+    <div class="reveal divider"></div>
+    <div class="reveal when">Saturday, 2 January 2027<br>From 12:00 noon onwards</div>
+    <p class="reveal txt" style="font-size:1.1rem;margin-top:10px">We warmly invite you and your family to our home to join the celebration.</p>
+    <div class="reveal venue" id="weddingVenue"></div>
+    <div class="reveal addr" id="weddingAddr"></div>
+    <div class="reveal"><a class="btn fill" id="weddingMap" target="_blank" rel="noopener" hidden>📍 Get Directions</a></div>
+  </section>
+
+  <!-- 8. OUR MOMENTS -->
+  <section class="slide cream">
+    <div class="reveal script">Our Moments</div>
+    <div class="reveal photo"><div class="in" id="photoBox">H &amp; A</div></div>
+    <div class="reveal dots" id="dots"></div>
+  </section>
+
+  <!-- 9. CLOSING -->
+  <section class="slide dark">
+    <svg class="orn tl" viewBox="0 0 80 80"><use href="#corner"/></svg>
+    <svg class="orn br" viewBox="0 0 80 80"><use href="#corner"/></svg>
+    <div class="reveal ar big" style="font-size:2rem">جَزَاكُمُ اللَّهُ خَيْرًا</div>
+    <div class="reveal divider"></div>
+    <p class="reveal txt">Your presence and prayers will make our day complete.</p>
+    <div class="reveal script" style="margin-top:14px">With love</div>
+    <div class="reveal" style="font-size:1.5rem;font-weight:600;line-height:1.6;margin-top:4px">Kunjassan Kurudiyath<br>Subaida Kunjassan</div>
+    <p class="reveal txt" style="font-size:1rem;margin-top:12px;opacity:.85">With regards: Muhammed Lal, Muhammed Favas<br>&amp; all relatives and friends</p>
+    <div class="reveal" style="margin-top:20px">
+      <a class="btn fill" id="rsvp" target="_blank" rel="noopener">💬 Confirm on WhatsApp</a><br>
+      <a class="btn" href="tel:+919744698849">📞 Call</a>
+      <a class="btn" id="share" href="#">↗ Share</a>
+    </div>
+    <div class="reveal script" style="font-size:2.4rem;margin-top:14px">Hasil &amp; Asli</div>
+  </section>
+</main>
+
+<audio id="audio" loop preload="none"></audio>
+
+<script>
+/* ================= EDIT THESE ================= */
+const CONFIG = {
+  // Leave venue "" to hide it. Paste Google Maps share links into map.
+  // map = Google Maps share link of the exact spot (best). If left "", the button searches "query" on Google Maps instead.
+  nikah:   { venue:"", address:"Kallode", map:"https://www.google.com/maps/dir/11.5762486,75.754232/AMG+ROTANA+HYUNDAI+PERAMBRA,+Masjid+Rahma+Building,+Kallode,+Kozhikode-Kuttiyadi+Rd,+Perambra,+Keralam+673525/@", query:"Kallode, Kerala" },
+  wedding: { venue:"", address:"Groom's residence, Kurudiyath<br>Last Kallod", map:"https://www.google.com/maps/dir/11.5762486,75.754232/AMG+ROTANA+HYUNDAI+PERAMBRA,+Masjid+Rahma+Building,+Kallode,+Kozhikode-Kuttiyadi+Rd,+Perambra,+Keralam+673525/@", query:"Kurudiyath, Last Kallod, Kerala" },
+  phone: "919645165255",
+  nikahTime: "2027-01-01T16:00:00+05:30",   // countdown target (set to the Asar time)
+  music: "",                                  // e.g. "music.mp3" (upload the file next to index.html)
+  photos: []                                  // e.g. ["photo1.jpg","photo2.jpg"] (upload them too)
+};
+/* ============================================== */
+
+const $ = id => document.getElementById(id);
+function fill(p, c){
+  if(c.venue) $(p+'Venue').innerHTML = c.venue; else $(p+'Venue').remove();
+  $(p+'Addr').innerHTML = c.address;
+  $(p+'Map').href = c.map || ('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(c.query || c.address.replace(/<br>/g,', ')));
+  $(p+'Map').hidden = false;
+}
+fill('nikah', CONFIG.nikah); fill('wedding', CONFIG.wedding);
+
+// Countdown
+const target = new Date(CONFIG.nikahTime).getTime();
+const pad = n => String(n).padStart(2,'0');
+function tick(){
+  const diff = Math.max(0, target - Date.now());
+  $('d').textContent = Math.floor(diff/864e5);
+  $('h').textContent = pad(Math.floor(diff/36e5)%24);
+  $('m').textContent = pad(Math.floor(diff/6e4)%60);
+  $('s').textContent = pad(Math.floor(diff/1e3)%60);
+}
+tick(); setInterval(tick,1000);
+
+// Buttons
+$('rsvp').href = 'https://wa.me/' + CONFIG.phone + '?text=' + encodeURIComponent("Assalamu alaikum, we will attend Hasil & Asli's wedding, insha Allah.");
+$('share').addEventListener('click', e => {
+  e.preventDefault();
+  const data = { title:'Hasil & Asli — Wedding Invitation', text:'You are invited to the wedding of Hasil & Asli', url:location.href };
+  if(navigator.share) navigator.share(data).catch(()=>{});
+  else window.open('https://wa.me/?text=' + encodeURIComponent(data.text + ' ' + data.url));
+});
+
+// Gallery (auto-slides if you add photos)
+(function(){
+  const box = $('photoBox'), dots = $('dots'), list = CONFIG.photos;
+  if(!list.length){ dots.remove(); return; }
+  let i = 0;
+  list.forEach((_,k)=>{ const d = document.createElement('i'); if(!k) d.className='on'; dots.appendChild(d); });
+  function show(){
+    box.innerHTML = '<img alt="Hasil and Asli" src="'+list[i]+'">';
+    [...dots.children].forEach((d,k)=>d.className = k===i?'on':'');
+  }
+  show();
+  if(list.length>1) setInterval(()=>{ i=(i+1)%list.length; show(); }, 3500);
+})();
+
+// Cover open + music
+const audio = $('audio'), music = $('music');
+$('seal').addEventListener('click', () => {
+  $('cover').classList.add('open');
+  document.body.classList.remove('locked');
+  setTimeout(()=>document.querySelector('.slide').classList.add('in'), 500);
+  if(CONFIG.music){
+    audio.src = CONFIG.music;
+    audio.play().then(()=>{ music.classList.add('on'); music.textContent='🔊'; }).catch(()=>{});
+  }
+});
+music.addEventListener('click', () => {
+  if(audio.paused){ audio.play(); music.textContent='🔊'; } else { audio.pause(); music.textContent='🔇'; }
+});
+
+// Reveal each slide when it scrolls into view
+const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting) e.target.classList.add('in'); }), {root:$('main'),threshold:.45});
+document.querySelectorAll('.slide').forEach(s => io.observe(s));
+</script>
+</body>
+</html>
