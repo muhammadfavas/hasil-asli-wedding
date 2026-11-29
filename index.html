@@ -1,4 +1,4 @@
-<!DOCTYPE html>
++<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -8,7 +8,7 @@
 <meta name="description" content="You are invited to the Nikah and wedding of Hasil & Asli.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Hasil & Asli — Wedding Invitation">
-<meta property="og:description" content="Nikah: Fri, 1 Jan 2027 after Asar · Wedding: Sat, 2 Jan 2027 · Kallod">
+<meta property="og:description" content="Nikah: Fri, 1 Jan 2027 after Asar · Wedding: Sat, 2 Jan 2027 · Kallode">
 <!-- To get a nice WhatsApp preview image, upload og-thumb.jpg next to index.html and uncomment: -->
 <!-- <meta property="og:image" content="og-thumb.jpg"> -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -114,13 +114,13 @@
   .count b{display:block;font-size:2.2rem;font-weight:500}
   .count span{font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
 
-  /* gallery */
-  .photo{width:min(78vw,300px);aspect-ratio:3/4;border-radius:150px 150px 14px 14px;border:2px solid var(--gold);padding:8px;margin:20px 0;background:var(--maroon2)}
-  .photo .in{width:100%;height:100%;border-radius:142px 142px 8px 8px;overflow:hidden;background:linear-gradient(160deg,#8a3a3a,#4a1a1a);display:grid;place-items:center;color:var(--gold);font-family:'Pinyon Script',cursive;font-size:3rem}
-  .photo img{width:100%;height:100%;object-fit:cover;display:block}
-  .dots{display:flex;gap:8px;justify-content:center}
-  .dots i{width:8px;height:8px;border-radius:50%;background:rgba(201,164,92,.35)}
-  .dots i.on{background:var(--gold)}
+  /* assistance + calendar */
+  .assist-label{letter-spacing:.3em;text-transform:uppercase;font-size:.78rem;font-weight:600;color:var(--gold2)}
+  .assist-name{font-size:2.2rem;font-style:italic;color:var(--maroon);font-weight:500;margin:6px 0 2px}
+  .assist-num{font-size:1.7rem;letter-spacing:.06em;color:var(--maroon);font-weight:600;margin-bottom:16px}
+  .cal-opts{display:flex;flex-direction:column;align-items:center;gap:2px;margin-top:6px}
+  .cal-opts[hidden]{display:none}
+  .btn.sm{padding:10px 22px;font-size:.7rem;letter-spacing:.16em}
 
   #music{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:60;width:50px;height:50px;border-radius:50%;border:1px solid var(--gold);background:rgba(74,26,26,.9);color:var(--gold);font-size:1.1rem;cursor:pointer;display:none}
   #music.on{display:block}
@@ -193,13 +193,13 @@
     <div class="reveal fam">
       <div class="role">The Groom</div>
       <div class="nm">Hasil</div>
-      <div class="par">Son of <b>Kunhassan</b> &amp; <b>Subaida</b><br>Kurudiyath, Last Kallod</div>
+      <div class="par">Son of <b>Kunhassan</b> &amp; <b>Subaida</b><br>Kurudiyath, Last Kallode</div>
     </div>
     <div class="reveal amp">&amp;</div>
     <div class="reveal fam">
       <div class="role">The Bride</div>
       <div class="nm">Asli</div>
-      <div class="par">Daughter of <b>Ashraf P.T.</b> &amp; <b>Nafeesa</b><br>Asli Manzil, Kallod</div>
+      <div class="par">Daughter of <b>Ashraf P.T.</b> &amp; <b>Nafeesa</b><br>Asli Manzil, Kallode</div>
     </div>
   </section>
 
@@ -215,6 +215,14 @@
       <div class="side">Friday</div>
       <div class="num">01</div>
       <div class="side">Jan<br>2027</div>
+    </div>
+    <div class="reveal">
+      <button class="btn fill" id="calBtn" type="button" aria-expanded="false">📅 Add to Calendar</button>
+      <div class="cal-opts" id="calOpts" hidden>
+        <a class="btn sm" id="gcalNikah" target="_blank" rel="noopener">Google · Nikah (1 Jan)</a>
+        <a class="btn sm" id="gcalWedding" target="_blank" rel="noopener">Google · Wedding (2 Jan)</a>
+        <a class="btn sm" id="icsBtn" href="#">Apple / Outlook (.ics)</a>
+      </div>
     </div>
   </section>
 
@@ -249,11 +257,17 @@
     <div class="reveal"><a class="btn fill" id="weddingMap" target="_blank" rel="noopener" hidden>📍 Get Directions</a></div>
   </section>
 
-  <!-- 8. OUR MOMENTS -->
+  <!-- 8. FOR ASSISTANCE -->
   <section class="slide cream">
-    <div class="reveal script">Our Moments</div>
-    <div class="reveal photo"><div class="in" id="photoBox">H &amp; A</div></div>
-    <div class="reveal dots" id="dots"></div>
+    <div class="reveal script">For Assistance</div>
+    <div class="reveal divider"></div>
+    <div class="reveal assist-label">Please contact</div>
+    <div class="reveal assist-name">Favas</div>
+    <div class="reveal assist-num">+91 96451 65255</div>
+    <div class="reveal">
+      <a class="btn fill" href="tel:+919645165255">📞 Call</a>
+      <a class="btn" href="https://wa.me/919645165255" target="_blank" rel="noopener">💬 WhatsApp</a>
+    </div>
   </section>
 
   <!-- 9. CLOSING -->
@@ -264,7 +278,7 @@
     <div class="reveal divider"></div>
     <p class="reveal txt">Your presence and prayers will make our day complete.</p>
     <div class="reveal script" style="margin-top:14px">With love</div>
-    <div class="reveal" style="font-size:1.5rem;font-weight:600;line-height:1.6;margin-top:4px">Kunjassan Kurudiyath<br>Subaida Kunjassan</div>
+    <div class="reveal" style="font-size:1.5rem;font-weight:600;line-height:1.6;margin-top:4px">Kunhassan Kurudiyath<br>Subaida Kunhassan</div>
     <p class="reveal txt" style="font-size:1rem;margin-top:12px;opacity:.85">With regards: Muhammed Lal, Muhammed Favas<br>&amp; all relatives and friends</p>
     <div class="reveal" style="margin-top:20px">
       <a class="btn fill" id="rsvp" target="_blank" rel="noopener">💬 Confirm on WhatsApp</a><br>
@@ -286,8 +300,7 @@ const CONFIG = {
   wedding: { venue:"", address:"Groom's residence, Kurudiyath<br>Last Kallod", map:"https://www.google.com/maps/dir/11.5762486,75.754232/AMG+ROTANA+HYUNDAI+PERAMBRA,+Masjid+Rahma+Building,+Kallode,+Kozhikode-Kuttiyadi+Rd,+Perambra,+Keralam+673525/@", query:"Kurudiyath, Last Kallod, Kerala" },
   phone: "919645165255",
   nikahTime: "2027-01-01T16:00:00+05:30",   // countdown target (set to the Asar time)
-  music: "",                                  // e.g. "music.mp3" (upload the file next to index.html)
-  photos: ["Engagement.jpeg"]                                  // e.g. ["photo1.jpg","photo2.jpg"] (upload them too)
+  music: ""                                  // e.g. "music.mp3" (upload the file next to index.html)
 };
 /* ============================================== */
 
@@ -321,19 +334,36 @@ $('share').addEventListener('click', e => {
   else window.open('https://wa.me/?text=' + encodeURIComponent(data.text + ' ' + data.url));
 });
 
-// Gallery (auto-slides if you add photos)
-(function(){
-  const box = $('photoBox'), dots = $('dots'), list = CONFIG.photos;
-  if(!list.length){ dots.remove(); return; }
-  let i = 0;
-  list.forEach((_,k)=>{ const d = document.createElement('i'); if(!k) d.className='on'; dots.appendChild(d); });
-  function show(){
-    box.innerHTML = '<img alt="Hasil and Asli" src="'+list[i]+'">';
-    [...dots.children].forEach((d,k)=>d.className = k===i?'on':'');
-  }
-  show();
-  if(list.length>1) setInterval(()=>{ i=(i+1)%list.length; show(); }, 3500);
-})();
+// Add to Calendar
+const EVENTS = [
+  { key:'Nikah',   title:'Nikah Ceremony — Hasil & Asli',      start:'2027-01-01T16:00:00+05:30', end:'2027-01-01T17:30:00+05:30', loc:'Kallode, Kerala', note:'After Asar' },
+  { key:'Wedding', title:'Wedding Celebration — Hasil & Asli', start:'2027-01-02T12:00:00+05:30', end:'2027-01-02T15:00:00+05:30', loc:"Groom's residence, Kurudiyath, Last Kallod, Kerala", note:'From 12:00 noon onwards' }
+];
+const utc = iso => new Date(iso).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
+const esc = t => t.replace(/,/g,'\\,');
+EVENTS.forEach(e => {
+  $('gcal'+e.key).href = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
+    + '&text=' + encodeURIComponent(e.title)
+    + '&dates=' + utc(e.start) + '/' + utc(e.end)
+    + '&details=' + encodeURIComponent(e.note + '. For assistance call Favas: +91 96451 65255')
+    + '&location=' + encodeURIComponent(e.loc);
+});
+$('calBtn').addEventListener('click', () => {
+  const o = $('calOpts'); o.hidden = !o.hidden;
+  $('calBtn').setAttribute('aria-expanded', String(!o.hidden));
+});
+$('icsBtn').addEventListener('click', ev => {
+  ev.preventDefault();
+  const lines = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Hasil & Asli//Wedding//EN','CALSCALE:GREGORIAN'];
+  EVENTS.forEach((e,i) => lines.push('BEGIN:VEVENT','UID:hasil-asli-'+i+'@invitation','DTSTAMP:'+utc(new Date().toISOString()),
+    'DTSTART:'+utc(e.start),'DTEND:'+utc(e.end),'SUMMARY:'+esc(e.title),'LOCATION:'+esc(e.loc),'DESCRIPTION:'+esc(e.note),'END:VEVENT'));
+  lines.push('END:VCALENDAR');
+  const blob = new Blob([lines.join('\r\n')], {type:'text/calendar;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = 'Hasil-Asli-Wedding.ics';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 2000);
+});
 
 // Cover open + music
 const audio = $('audio'), music = $('music');
